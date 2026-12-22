@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Новогодняя коктейльная карта</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="claude:search" content="Домашняя коктейльная карта на Новый год: двадцать один напиток из того, что есть в баре, — на шампанском, тёплые, холодные, с Jägermeister и пивные, с рецептами, рисунками бокалов и крепостью, плюс список нужной посуды. Можно отфильтровать раздел и пересчитать ингредиенты на нужное число порций. Клюквенно-красная шапка с иллюстрацией бокала шампанского, еловой веткой и мандарином. Похоже на барное меню.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -37,6 +37,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 h2{font:700 clamp(22px,3vw,28px)/1.1 Unbounded,sans-serif;margin:36px 0 6px;color:var(--pine)}
 h2+p{margin:0 0 18px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+section{position:relative;isolation:isolate}
+.art{position:absolute;z-index:-1;right:0;bottom:10px;width:290px;height:220px;opacity:.5;pointer-events:none}
+.art .l{fill:none;stroke:var(--mute);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+@media(max-width:662px){.art{top:0;bottom:auto;right:-14px;width:112px;height:85px;opacity:.35}section h2+p{padding-right:88px}}
 article{background:var(--card);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 var(--line)}
 article h3{font:700 17px/1.25 Unbounded,sans-serif;margin:0;flex:1;hyphens:auto;overflow-wrap:break-word}
 .top{display:flex;gap:10px;align-items:center}
@@ -177,6 +181,16 @@ const G={
  'стопка':[`<path d="M14.2 36h11.6l-.9 12.5h-9.8Z"/>`,`<path class="o" d="M12 28h16l-2 22H14Z"/>`]
 };
 const glass=(g,col)=>`<svg class="gl" viewBox="0 0 40 56" aria-hidden="true"><g fill="${col}">${G[g][0]}</g>${G[g][1]}</svg>`;
+const slice=(x,y,q,c)=>`<g transform="translate(${x} ${y})"><circle r="${q}" fill="${c}"/><circle r="${q*.82}" fill="#fff3d6"/><circle r="${q*.72}" fill="${c}"/><path d="M0 ${-q*.72}V${q*.72}M${-q*.62} ${-q*.36}L${q*.62} ${q*.36}M${-q*.62} ${q*.36}L${q*.62} ${-q*.36}" stroke="#fff3d6" stroke-width="2.5"/></g>`;
+const flute=(x,a,c)=>`<g transform="translate(${x} 20) rotate(${a} 0 90)"><path d="M-18 34h36l-3 42Q0 108-15 76Z" fill="${c}"/><path class="l" d="M-21 0h42l-5 78Q0 116-16 78ZM0 104v62M-24 168h48"/><g fill="#fff"><circle cx="-5" cy="72" r="3"/><circle cx="6" cy="56" r="2.5"/><circle cx="-3" cy="44" r="2"/></g></g>`;
+const A={
+ spark:flute(112,-9,'#f3c65a')+flute(182,9,'#e27d8b')+`<path class="l" d="M147 2v14M126 8l6 10M168 8l-6 10"/>`,
+ warm:`<path d="M84 92h100v84q0 16-16 16h-68q-16 0-16-16Z" fill="#8c1f30"/>${slice(116,94,24,'#f09a35')}<path d="M150 104L176 44l11 5-25 58Z" fill="#9a5b2e"/><path class="l" d="M78 72h112v106q0 20-20 20h-72q-20 0-20-20ZM190 94q38 0 38 34t-38 34M108 56q-10-12 0-24t0-24M136 50q-10-12 0-24"/>`,
+ cold:`<path d="M106 74h78l-6 122h-66Z" fill="#7a3f1e"/><g fill="#fff" opacity=".6"><rect x="116" y="84" width="28" height="28" rx="4" transform="rotate(-10 130 98)"/><rect x="146" y="112" width="26" height="26" rx="4" transform="rotate(14 159 125)"/><rect x="118" y="132" width="26" height="26" rx="4"/></g>${slice(186,44,25,'#86bd45')}<path class="l" d="M98 38h94l-9 164h-76ZM140 104L122 6"/>`,
+ jager:`<path d="M80 116h130v66q0 12-12 12h-106q-12 0-12-12Z" fill="#a85a22"/><g fill="#fff" opacity=".6"><rect x="96" y="98" width="44" height="44" rx="6" transform="rotate(-9 118 120)"/><rect x="148" y="112" width="40" height="40" rx="6" transform="rotate(12 168 132)"/></g>${slice(208,70,28,'#f08c2e')}<path class="l" d="M72 70h146v116q0 16-16 16h-114q-16 0-16-16Z"/>`,
+ beer:`<path d="M84 72h96v112q0 12-12 12h-72q-12 0-12-12Z" fill="#f2b93e"/><path d="M76 74q-12-22 12-28 8-22 32-14 20-16 38 2 28-4 28 20 6 20-14 20Z" fill="#fff" stroke="var(--mute)" stroke-width="3"/><path class="l" d="M78 74v112q0 16 16 16h76q16 0 16-16V74M186 96h14q20 0 20 20v32q0 20-20 20h-14M108 98v76M132 98v76M156 98v76"/>`
+};
+const art=id=>`<svg class="art" viewBox="0 0 290 220" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">${A[id]}</svg>`;
 const K=['','лёгкий','средний','крепкий'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fmt=v=>String(Math.round(v*10)/10).replace('.',',');
@@ -190,7 +204,7 @@ const card=c=>`<article><div class="top"><span class="gls">${gs(c).map(g=>glass(
 function draw(){
  $('chips').innerHTML=[{id:'all',t:'Все'},...secs].map(s=>`<button type="button" data-f="${s.id}" aria-pressed="${st.f===s.id}">${s.t}</button>`).join('');
  $('n').value=st.n;
- $('list').innerHTML=secs.filter(s=>st.f==='all'||st.f===s.id).map(s=>`<section><h2>${s.t}</h2><p>${s.d}</p><div class="grid">${D.filter(c=>c.s===s.id).map(card).join('')}</div></section>`).join('');
+ $('list').innerHTML=secs.filter(s=>st.f==='all'||st.f===s.id).map(s=>`<section>${art(s.id)}<h2>${s.t}</h2><p>${s.d}</p><div class="grid">${D.filter(c=>c.s===s.id).map(card).join('')}</div></section>`).join('');
 }
 $('glasses').insertAdjacentHTML('beforeend',Object.keys(G).map(g=>{const ds=D.filter(c=>gs(c).includes(g));return `<figure>${glass(g,C[ds[0].n])}<figcaption>${g}<span>${ds.map(c=>c.n).join(', ')}</span></figcaption></figure>`}).join(''));
 function setN(v){st.n=Math.min(50,Math.max(1,Math.round(+v)||1));draw()}
